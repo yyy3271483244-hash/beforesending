@@ -74,7 +74,7 @@ test('title playback waits for video and title preloading; video cannot autoplay
   visit(component);
   const readiness = nodes.find(node => node.type === 'VariableDeclarator' && node.id.name === 'entryReady').init;
   assert.equal(readiness.operator, '&&');
-  assert.equal(readiness.left.name, 'videoReady');
+  assert.equal(readiness.left.name, 'posterReady');
   assert.equal(readiness.right.name, 'titlesReady');
   const video = nodes.find(node => node.type === 'JSXOpeningElement' && node.name.name === 'video');
   assert.ok(!video.attributes.some(attribute => attribute.name?.name === 'autoPlay'));
